@@ -1,0 +1,6 @@
+**/__pycache__
+
+.venv
+
+# Temporary nuke
+.idea
