@@ -12,4 +12,3 @@ def test_root_code():
 def test_root_content():
     response = client.get("/")
     assert response.content == b'{"status":"Healthy"}'
-    
