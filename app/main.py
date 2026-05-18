@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from pymongo import AsyncMongoClient
 
 from app.api.v1.api import router_v1_root
-from app.models.case import Case
+from app.models.case import CaseDocument
 
 
 load_dotenv()
@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI):
     db_username = quote_plus(os.getenv("DB_USERNAME"))
     db_password = quote_plus(os.getenv("DB_PASSWORD"))
     app.state.client = AsyncMongoClient(db_host % (db_username, db_password))
-    await init_beanie(database=app.state.client.get_database("slithering_esquire"), document_models=[ Case ])
+    await init_beanie(database=app.state.client.get_database("slithering_esquire"), document_models=[ CaseDocument ])
     yield
     app.state.client.close()
 
