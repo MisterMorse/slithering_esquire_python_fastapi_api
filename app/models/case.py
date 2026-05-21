@@ -11,6 +11,14 @@ class Case(BaseModel):
     county: str
     caseId: str
 
+class CaseTitleRequestBody(BaseModel):
+    title: str
+
+class CaseTitleComponents(BaseModel):
+    bank: str
+    plaintiff: str
+    county: str
+
 class CaseDocument(Document):
     state: str
     title: str
