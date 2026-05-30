@@ -16,7 +16,7 @@ async def list_cases(request: Request):
     return await cursor.to_list()
 
 @router.post(
-    "/processOne",
+    "",
     response_description="Process a case",
     response_model=CaseTitleComponents
 )
